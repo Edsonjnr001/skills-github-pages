@@ -1,3 +1,52 @@
+Course Enrollment and Grade Management System (Java)
+
+Overview
+This project implements a simple university course enrollment and grade management system in Java. It demonstrates:
+- Encapsulation via private fields with public getters/setters
+- Instance methods that mutate object state
+- Static variables/methods for tracking global state across instances
+- A command-line administrator interface for interactive operations
+
+Project Structure
+- src/university/Student.java: Student entity with enrollment and grading behavior
+- src/university/Course.java: Course entity with capacity management and static enrollment tracking
+- src/university/CourseManagement.java: Static facade for managing courses, enrollment, and overall grades
+- src/university/AdminCLI.java: Interactive CLI for administrators
+
+How Static State Is Used
+- Course.totalEnrolledStudents (static int): counts total enrollments across all Course instances. Incremented when a student enrolls in any course via Course.enroll.
+- Course.getTotalEnrolledStudents(): returns the aggregate count across all courses.
+- CourseManagement.studentIdToOverallGrade (private static Map): caches each student's overall grade (average of assigned course grades). Updated whenever a grade is assigned or recalculated.
+
+Key Behaviors
+- Student.enrollInCourse(Course): enrolls a student, delegating capacity checks to Course.enroll.
+- Student.assignGrade(Course, double): assigns a grade for an enrolled course (0–100 validation).
+- Course.enroll(Student): enforces max capacity and updates the static total enrollment counter.
+- CourseManagement.addCourse(...): creates and stores Course instances.
+- CourseManagement.enrollStudent(Student, Course): enrolls via Student method to emphasize encapsulation.
+- CourseManagement.assignGrade(...): delegates to Student and refreshes cached overall grade.
+- CourseManagement.calculateOverallGrade(Student): computes and stores the student's average grade.
+
+Run Instructions
+1) Compile
+   javac -d out $(find src -name "*.java")
+
+2) Run
+   java -cp out university.AdminCLI
+
+CLI Menu
+1) Add new course
+2) Enroll student in course
+3) Assign grade to student
+4) Calculate overall grade for a student
+5) List courses
+6) Exit
+
+Notes
+- Student ID is immutable (getter only); name is mutable via setName.
+- Total enrolled students is the count of successful enrollments across all courses (not unique students).
+- Errors such as invalid inputs or capacity limits are surfaced as messages in the CLI.
+
 <header>
 
 <!--
